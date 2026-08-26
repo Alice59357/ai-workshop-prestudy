@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI 构建者课前预习手册 | 自然流线下课</title>
+<style>
+  :root {
+    --bg: #fafaf7;
+    --card: #ffffff;
+    --text: #2c2c2c;
+    --text-light: #6b6b6b;
+    --accent: #1a1a1a;
+    --accent-light: #f0f0ec;
+    --border: #e8e8e3;
+    --tag-bg: #f5f5f0;
+    --highlight: #e8e4dc;
+    --day1: #d4a574;
+    --day2: #7ba3a3;
+    --day3: #a37ba3;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    font-size: 16px;
+  }
+  .container { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 80px 0 60px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+  }
+  .hero .badge {
+    display: inline-block;
+    padding: 4px 16px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 20px;
+    font-size: 13px;
+    letter-spacing: 2px;
+    margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    margin-bottom: 16px;
+    line-height: 1.3;
+  }
+  .hero p {
+    font-size: 18px;
+    color: var(--text-light);
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .hero .meta {
+    margin-top: 32px;
+    font-size: 14px;
+    color: var(--text-light);
+  }
+
+  /* Nav */
+  .toc {
+    position: sticky;
+    top: 0;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 16px 0;
+  }
+  .toc-inner {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+  }
+  .toc a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    transition: all 0.2s;
+  }
+  .toc a:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+  }
+
+  /* Section */
+  section { padding: 60px 0; }
+  section + section { border-top: 1px solid var(--border); }
+  .section-label {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--text-light);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .section-title {
+    font-size: 32px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .section-desc {
+    font-size: 16px;
+    color: var(--text-light);
+    margin-bottom: 40px;
+    max-width: 640px;
+  }
+
+  /* Category */
+  .category {
+    margin-bottom: 48px;
+  }
+  .category-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid var(--accent);
+  }
+  .category-icon {
+    width: 36px;
+    height: 36px;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 16px;
+  }
+  .category-name {
+    font-size: 22px;
+    font-weight: 700;
+  }
+
+  /* Term card */
+  .term {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 16px;
+    transition: box-shadow 0.2s;
+  }
+  .term:hover {
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+  }
+  .term-name {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .term-en {
+    font-size: 13px;
+    color: var(--text-light);
+    font-weight: 400;
+  }
+  .term-desc {
+    font-size: 15px;
+    color: #444;
+    margin-top: 8px;
+  }
+  .term-desc strong { color: var(--accent); }
+  .term-example {
+    margin-top: 10px;
+    padding: 10px 14px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    font-size: 14px;
+    color: #555;
+  }
+  .term-example::before {
+    content: "💡 举个例子：";
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  /* Resource card */
+  .resource-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 16px;
+  }
+  .resource {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+  }
+  .resource-name {
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+  .resource-type {
+    display: inline-block;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--tag-bg);
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .resource-desc {
+    font-size: 14px;
+    color: #555;
+    line-height: 1.7;
+  }
+  .resource-link {
+    display: inline-block;
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent);
+  }
+
+  /* Roadmap */
+  .roadmap {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 32px;
+  }
+  .day-card {
+    background: var(--card);
+    border-radius: 12px;
+    padding: 28px 24px;
+    border-top: 4px solid;
+  }
+  .day-card.day1 { border-top-color: var(--day1); }
+  .day-card.day2 { border-top-color: var(--day2); }
+  .day-card.day3 { border-top-color: var(--day3); }
+  .day-num {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+  .day-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .day-desc {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 16px;
+  }
+  .day-takeaway {
+    font-size: 13px;
+    padding: 10px 14px;
+    background: var(--accent-light);
+    border-radius: 6px;
+    color: #444;
+  }
+  .day-takeaway strong { display: block; margin-bottom: 4px; }
+
+  /* Tip box */
+  .tip-box {
+    background: linear-gradient(135deg, #f8f6f1, #f0ede5);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 28px 32px;
+    margin: 40px 0;
+  }
+  .tip-box h3 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .tip-box p {
+    font-size: 15px;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .tip-box ul {
+    margin-left: 20px;
+    font-size: 15px;
+    color: #555;
+  }
+  .tip-box li { margin-bottom: 6px; }
+
+  /* Footer */
+  footer {
+    padding: 48px 0;
+    text-align: center;
+    border-top: 1px solid var(--border);
+    color: var(--text-light);
+    font-size: 14px;
+  }
+  footer .brand {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+
+  @media (max-width: 640px) {
+    .hero h1 { font-size: 30px; }
+    .section-title { font-size: 26px; }
+    .roadmap { grid-template-columns: 1fr; }
+    .resource-grid { grid-template-columns: 1fr; }
+    .toc-inner { justify-content: flex-start; overflow-x: auto; flex-wrap: nowrap; padding-bottom: 4px; }
+    .toc a { white-space: nowrap; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hero -->
+<div class="hero">
+  <div class="container">
+    <div class="badge">课前预习手册</div>
+    <h1>从 AI 用户到 AI 构建者</h1>
+    <p>用 Codex 重构你的工作系统 —— 三天线下课配套预习资料</p>
+    <div class="meta">自然流 · ziranliu ｜ 建议课前 1-2 天阅读</div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="container">
+    <div class="toc-inner">
+      <a href="#how-to-use">如何使用</a>
+      <a href="#basic">基础概念</a>
+      <a href="#tools">核心工具</a>
+      <a href="#method">方法论</a>
+      <a href="#tech">技术术语</a>
+      <a href="#resources">资源推荐</a>
+      <a href="#roadmap">课程路线</a>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- How to use -->
+<section id="how-to-use">
+  <div class="section-label">READ ME FIRST</div>
+  <h2 class="section-title">这份手册怎么用</h2>
+  <p class="section-desc">如果你之前很少接触 AI 编程工具，别担心——这三天课不要求你有任何技术基础。这份手册帮你提前熟悉课上会反复出现的名词，上课时就不会因为听不懂术语而跟不上节奏。</p>
+
+  <div class="tip-box">
+    <h3>📖 阅读建议</h3>
+    <ul>
+      <li><strong>通读一遍即可</strong>：不需要背下来，有个印象就好，课上遇到时会瞬间理解。</li>
+      <li><strong>重点看「基础概念」和「核心工具」</strong>：这两部分是第一天就会大量用到的。</li>
+      <li><strong>「方法论」和「技术术语」</strong>可以快速浏览，课上会结合案例再讲。</li>
+      <li><strong>「资源推荐」</strong>里的工具，建议课前先注册/安装好，节省课上时间。</li>
+    </ul>
+  </div>
+
+  <div class="tip-box">
+    <h3>🎯 课前最低准备清单</h3>
+    <p>如果时间紧张，至少完成以下三件事：</p>
+    <ul>
+      <li>注册一个 <strong>OpenAI 账号</strong>并开通 Codex（课上统一使用）</li>
+      <li>注册一个 <strong>飞书账号</strong>（第二天会用到飞书 CLI）</li>
+      <li>把这份手册的「基础概念」部分读一遍</li>
+    </ul>
+  </div>
+</section>
+
+<!-- 基础概念 -->
+<section id="basic">
+  <div class="section-label">PART 01</div>
+  <h2 class="section-title">基础概念</h2>
+  <p class="section-desc">这些是整个课程的底层逻辑，理解了它们，后面的内容就顺了。</p>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">AI</div>
+      <div class="category-name">AI 基础认知</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">大语言模型 <span class="term-en">LLM / Large Language Model</span></div>
+      <div class="term-desc">可以理解为一个"读了全网文字、超级会说话的大脑"。你给它文字，它给你文字。ChatGPT、Claude、Kimi、DeepSeek 都是大语言模型。<strong>它本身只能聊天，不能直接操作你的电脑。</strong></div>
+      <div class="term-example">大模型就像汽油——能量很大，但自己不会跑，需要装在汽车里才能带你去目的地。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">智能体 <span class="term-en">Agent</span></div>
+      <div class="term-desc">把大模型装进一个"能干活的身体"里，就成了 Agent。真正的 Agent 有四个要素：<strong>大脑（大模型）+ 规划能力 + 记忆 + 工具执行权限</strong>。市面上很多自称"智能体"的产品，其实只是带了系统提示词的聊天机器人，因为它们没有"工具执行权限"——只能告诉你怎么做，自己做不了。</div>
+      <div class="term-example">大模型是一个超级聪明的顾问，Agent 是一个既能出主意又能亲手帮你干活的助理。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">上下文 <span class="term-en">Context</span></div>
+      <div class="term-desc">AI 在回答你时能"看到"的所有信息。包括你说的话、之前的对话记录、你上传的文件、系统设定等。<strong>上下文越充分，AI 越懂你；上下文越混乱，AI 越容易胡说。</strong>这三天课程的核心主线，就是教你如何管理和控制上下文。</div>
+      <div class="term-example">你跟一个新同事合作，第一天他什么都不懂（上下文少）；合作三个月后他对你的业务了如指掌（上下文多）。AI 也是一样。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Token</div>
+      <div class="term-desc">AI 处理文字的计量单位。大约 1 个中文字 ≈ 1.5-2 个 Token，1 个英文单词 ≈ 1.3 个 Token。<strong>你用 AI 花的钱、AI 能记住的对话长度，都是按 Token 算的。</strong>对话越长，消耗 Token 越多，费用越高，AI 也可能开始"健忘"和"混乱"。</div>
+      <div class="term-example">就像手机流量——你刷视频越多，流量用得越快，超过套餐就要加钱。Token 就是 AI 世界的"流量"。</div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">阶</div>
+      <div class="category-name">使用 AI 的三个阶段</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">阶段一：用好 AI <span class="term-en">完成任务</span></div>
+      <div class="term-desc">你能稳定地让 AI 做出一件像样的东西。你在用付费的第一梯队模型（Claude、ChatGPT、Kimi），你知道该给 AI 什么材料，输出质量不再靠"这次 AI 状态好"。<strong>但天花板是：每开一个新对话，都要从头解释一遍。</strong>超过 90% 的人停留在这个阶段。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">阶段二：项目 <span class="term-en">沉淀</span></div>
+      <div class="term-desc">把一件反复做的事，变成一个有记忆、有规则、有资料的持续容器。打开对话，AI 已经知道你在做什么；你有自己的 Skill，一句话能召唤一套流程；AI 能调用真实工具（飞书、浏览器、代码）。<strong>天花板是：项目之间是孤岛，各管各的。</strong>超过 99% 的人到不了这一层。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">阶段三：系统 <span class="term-en">打通</span></div>
+      <div class="term-desc">多个项目共享一套规则和记忆，AI 能跨项目看到你的全局。规则可继承、可叠加；一个 AI 能读到另一个 AI 的记忆；系统会自我进化，用得越久越懂你。<strong>这一层大多数人不知道存在——不是技术门槛，是从没想过"我的哪些流程可以被 AI 完整接管"。</strong>万分之一的人能达到，这也是少数一人公司年入千万的水平。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">三个阶段的本质</div>
+      <div class="term-desc">入门 = 一次对话里的上下文；项目 = 一件事的长期上下文；系统 = 一个人的全局上下文。<strong>三个阶段归根结底，是对上下文控制能力的争夺。</strong>这三天课，就沿着这一条线走。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 核心工具 -->
+<section id="tools">
+  <div class="section-label">PART 02</div>
+  <h2 class="section-title">核心工具</h2>
+  <p class="section-desc">课上会用到的主要工具，提前了解它们各自是干什么的。</p>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">⚡</div>
+      <div class="category-name">主力 Agent 工具</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Codex <span class="term-en">OpenAI 出品</span></div>
+      <div class="term-desc">这三天课<strong>统一使用的工具</strong>。OpenAI 推出的 AI 编程助手/智能体，可以直接操作你的电脑：读写文件、运行命令、安装软件、访问网络、调用外部 API。它拥有你电脑 95% 以上的执行权限，是目前"真正的智能体"代表之一。</div>
+      <div class="term-example">你跟它说"帮我把桌面上所有截图按日期分类整理到文件夹里"，它会自己找到文件、创建文件夹、移动文件——全程不用你动手。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Claude Code <span class="term-en">Anthropic 出品</span></div>
+      <div class="term-desc">Anthropic（Claude 的母公司）推出的 AI 编程智能体，和 Codex 是同一类产品，能力相近。课程中方法是通用的，<strong>换成 Claude Code 或任何 Agent 工具都能跑</strong>。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">其他 Agent 工具一览</div>
+      <div class="term-desc">
+        <strong>小龙虾 OpenClaw</strong>：国产开源 Agent 框架<br>
+        <strong>Hermes</strong>：另一款 Agent 工具<br>
+        <strong>Kimi Code / MiMo Code</strong>：月之暗面出品的编程 Agent<br>
+        <strong>WorkBuddy</strong>：国产模型集合，办公场景友好<br>
+        <strong>Trae</strong>：字节跳动出品的 AI IDE<br>
+        <em>不用全部记住，知道"这类工具很多，方法通用"即可。</em>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">📄</div>
+      <div class="category-name">配置与协作文件</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">AGENTS.md / CLAUDE.md</div>
+      <div class="term-desc">你写给 AI 的<strong>"系统级定义文件"</strong>。它告诉 AI：你是谁、你怎么工作、你想要什么样的协作方式。有了它，每次新开对话 AI 都不是陌生人。<strong>这是你的第一份常驻上下文</strong>，也是第一天的核心作业。分为"全局 AGENTS.md"（跨所有场景都成立）和"项目级 AGENTS.md"（只在某个项目有意义）。</div>
+      <div class="term-example">就像你给新助理写的一份"员工手册"——写清楚你的工作习惯、沟通偏好、做事标准，以后他就不用每次都问你。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Skill <span class="term-en">技能包</span></div>
+      <div class="term-desc">把一个常见工作流程打包成一个"可复用、可被召唤的能力包"。本质上是一个按一定结构组织的文件夹（里面是 Markdown 文档、代码、脚本等）。<strong>有了 Skill，你一句话就能召唤一套完整流程</strong>，不用每次都从头教 AI。积累的 Skill 多了，慢慢就形成了你的"系统"。</div>
+      <div class="term-example">你每次写公众号都要"找选题 → 列大纲 → 写正文 → 排版"，把这套流程做成一个 Skill，以后说"帮我写一篇公众号"，AI 就按你的标准流程自动跑完。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">skill-creator</div>
+      <div class="term-desc">专门用来创建 Skill 的"元 Skill"。你用自然语言描述需求，它帮你生成 Skill 文档结构。<strong>是创建 Skill 最精准的方式之一</strong>。</div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🔧</div>
+      <div class="category-name">办公与基础设施</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">飞书 <span class="term-en">Lark / 字节跳动出品</span></div>
+      <div class="term-desc">一站式协作平台，包含文档、表格、日历、即时通讯、会议、多维表格等。课程中认为<strong>"飞书才是 AI 时代最好的基建"</strong>——因为它开源了 CLI（命令行工具），让 AI 可以直接操作飞书里的所有数据和功能。第二天会重点讲飞书 CLI。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">飞书 CLI <span class="term-en">lark-cli</span></div>
+      <div class="term-desc">飞书官方开源的命令行工具。有了它，AI 可以通过命令行直接操作你的飞书：读写文档、管理日历、发消息、操作多维表格、处理会议纪要等。<strong>这意味着飞书第一次把整个平台的控制权完整地交给了外部的人和 AI</strong>——不只是"方便"，是一次权力转移。</div>
+      <div class="term-example">你跟 AI 说"把今天群里讨论的待办事项整理成飞书任务，并给相关人发消息提醒"，它通过飞书 CLI 自动完成。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">飞书多维表格 <span class="term-en">Base</span></div>
+      <div class="term-desc">飞书里的"超级表格"，比 Excel 更灵活，可以当数据库、项目管理工具、客户管理系统用。课程中会用它来<strong>管理 Skill 库</strong>（把所有 Skill 整理成一张表，方便查找和调用）。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Obsidian</div>
+      <div class="term-desc">一款本地化的知识库/笔记软件，所有笔记以 Markdown 格式存在本地。课程中推荐它作为<strong>"最好的本地化知识库"</strong>——因为 Markdown 格式天然适合 AI 处理，本地存储也方便 AI 直接读取。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">GitHub</div>
+      <div class="term-desc">全球最大的代码托管平台，也是程序员的"作品展示柜"和"开源社区"。课程中多次提到<strong>"不要重复造轮子"</strong>——你想做的事，大概率已经有人在 GitHub 上开源了，先去找现成方案，在别人的基础上改成适合自己的。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 方法论 -->
+<section id="method">
+  <div class="section-label">PART 03</div>
+  <h2 class="section-title">方法论</h2>
+  <p class="section-desc">课程中反复强调的做事思路和工作方法，这些比具体工具更重要。</p>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🧩</div>
+      <div class="category-name">核心工作法</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Vibe Coding <span class="term-en">氛围编程 / 感觉编程</span></div>
+      <div class="term-desc">一种新的编程方式：<strong>你不需要写代码，只需要用自然语言描述你想要什么，AI 帮你写出来。</strong>一句话就能做出一个网页、一个小工具。但要注意：做简单的东西已经非常容易，做稍微复杂一些的项目仍需要一些编程思维（比如怎么拆分问题、怎么组织结构）。</div>
+      <div class="term-example">你跟 AI 说"我想给零基础的人做一个 Claude Code 教学网站，最好有互动性，像闯关一样"，它直接给你生成一个可运行的网站。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">先做任务，再总结 Skill</div>
+      <div class="term-desc">创建 Skill 最好的方式之一。<strong>不要凭空设计一个 Skill，而是先用 AI 完成一个真实任务，对结果满意之后，再让它把整个过程总结成 Skill。</strong>因为真实需求只有做了才会暴露——你以为"整理会议纪要"只需要"提炼要点"，真正做了三次之后你才发现还需要标注决策人、区分待办和决定、用团队术语。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">给样本，不给形容词 <span class="term-en">Show, don't tell</span></div>
+      <div class="term-desc">教 AI 学会你的品味/风格时，<strong>不要用形容词描述，而是给真实的对比样本。</strong>你跟 AI 说"帮我剪掉废话"，它不知道什么是废话；但你给它几组"原素材文本 vs 你手动剪后的文本"的对比，它就能从你的每一刀里学到你说不出来的所有标准。这跟"个人经验萃取"是一回事。</div>
+      <div class="term-example">教 AI 你的剪辑品味 → 给对比样本；教 AI 你的视觉风格 → 给模板视频抽帧；教 AI 你的写作风格 → 给你的爆款文章。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">拆分，划硬边界</div>
+      <div class="term-desc">处理复杂任务的第一步。<strong>把一件复杂的事拆成几条线，每条线有明确的职责边界，各管各的，互不越界。</strong>每条线单独跑通，最后用"交接文件"串成流水线。比如剪辑全流程拆成三条线：粗剪、包装（精剪）、封面，每条线一个独立 Skill。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">交接文件</div>
+      <div class="term-desc">串联多个 Skill 的关键。<strong>上一个 Skill 的输出，就是下一个 Skill 的输入，交接格式写死在一个文件里。</strong>这样中间任何一环单独升级，都不影响其他环节。串联不靠"AI 记得住"，靠一个写死的交接文件。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">最弱一环单独换</div>
+      <div class="term-desc">流水线里最弱的一环决定整体上限。<strong>当某个环节效果不好时，单独换掉那一环，不要推翻整条线重来。</strong>比如剪辑流程中语音转文字用 Whisper 效果不好（错字多导致粗剪全乱），单独换成火山引擎的大模型转写就好了，其他环节不动。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">关键节点存档 <span class="term-en">Git / 版本控制</span></div>
+      <div class="term-desc">跑通一步，存档一步；改坏了，回滚到上一个存档点。<strong>没有存档，每次改坏都要从头再来，复杂任务根本推不动。</strong>这是工程化思维的基础，课程中会用 Git 来做版本管理。</div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🔄</div>
+      <div class="category-name">迭代与管理</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">小迭代</div>
+      <div class="term-desc">用 Skill 时发现某个地方不对（输出格式奇怪、某个步骤描述不清、AI 总在某个点判断错误），<strong>当场解决，当场更新到 Skill 文件里</strong>。当次生效，下次调用就是新版本。特点：快、低成本，发现问题就修，不需要等到"有空了再系统优化"。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">大迭代</div>
+      <div class="term-desc">用了一段时间后，你的理解已经和刚做 Skill 时不一样了（积累了新案例、发现了新规律、工作方式本身也在进化）。症状是：<strong>每次用这个 Skill 都要额外补充很多指令。</strong>这就是大迭代的时机。正确方式不是在原 Skill 上打补丁，而是用"先做任务再总结"的方法重跑一遍。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">全局 Skill vs 项目 Skill</div>
+      <div class="term-desc"><strong>全局 Skill</strong>：跨所有项目都能用的通用能力（比如文件整理、网页制作、PPT 生成）。<strong>项目 Skill</strong>：只为某个特定项目服务的能力（比如剪辑项目里的粗剪 Skill、销售项目里的客户分析 Skill）。两者配合使用，构成你的 Skill 库。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">渐进式加载</div>
+      <div class="term-desc">Skill 的技术底座。<strong>只在需要的时候，加载需要的内容</strong>——既保证了质量，又不浪费上下文窗口。比如一个复杂的剪辑 Skill，做粗剪时只加载粗剪规则，做包装时只加载视觉风格规则，不会把所有规则一次性全部塞给 AI。</div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">📚</div>
+      <div class="category-name">知识库相关</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">知识库 <span class="term-en">Knowledge Base</span></div>
+      <div class="term-desc">你整个人的知识体系，是串联"项目阶段"和"系统阶段"的纽带。你读过的书、做过的项目、过去的经验、判断、教训，都沉淀在这个更大的池子里。<strong>知识库是搭建给 Agent 看的，不是给人看的</strong>——所以命名和索引规则比分类更重要，格式要标准（Markdown），需要经过处理降低噪声。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">RAG <span class="term-en">检索增强生成</span></div>
+      <div class="term-desc">一种让 AI 在回答前先去你的知识库里"查资料"的技术。AI 不是凭记忆回答，而是先检索相关内容，再基于检索结果生成回答。<strong>如果你的知识库在一两百条以内，单纯用 RAG 就很好用，不用上更复杂的架构。</strong></div>
+      <div class="term-example">就像一个开卷考试的学生——不是闭卷凭记忆答，而是先翻书找到相关段落，再组织答案。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">向量检索 / 知识图谱</div>
+      <div class="term-desc">更高级的知识库检索技术。<strong>向量检索</strong>：把文字变成数学向量，通过计算"语义相似度"来找到相关内容（不只是关键词匹配）。<strong>知识图谱</strong>：把知识组织成"实体-关系-实体"的网络图，能做更复杂的推理。课程中提到基于 Zibron 开源项目搭的混合架构，但强调<strong>不要一上来就上重架构</strong>。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 技术术语 -->
+<section id="tech">
+  <div class="section-label">PART 04</div>
+  <h2 class="section-title">技术术语</h2>
+  <p class="section-desc">课上会提到的一些技术名词，不需要深入理解，知道大概是什么意思就行。</p>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">💻</div>
+      <div class="category-name">编程与命令行</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">CLI <span class="term-en">命令行界面 / Command Line Interface</span></div>
+      <div class="term-desc">通过输入文字命令来操作电脑/软件的方式，和我们平时用鼠标点击的图形界面（GUI）相对。<strong>GUI 是给人用的，CLI 天生适合 AI 用——批量、高效、可自动化。</strong>课程中的核心理念是"万物皆可 CLI"——越来越多的软件在提供命令行接口，让 AI 可以直接操作。</div>
+      <div class="term-example">你用鼠标点"新建文件夹 → 命名 → 把文件拖进去"是 GUI；输入一行命令 `mkdir 文件夹 && mv 文件 文件夹/` 就是 CLI。AI 更喜欢后者。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">GUI <span class="term-en">图形用户界面</span></div>
+      <div class="term-desc">就是你平时用的、有窗口有按钮有图标的软件界面。给人用很直观，但 AI 操作起来比较麻烦（需要模拟鼠标点击）。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Bash / 终端 / 命令行</div>
+      <div class="term-desc">在电脑上输入文字命令的那个黑框框（Mac 上叫"终端"，Windows 上有 PowerShell）。<strong>AI 可以直接在里面运行命令</strong>，比如安装软件、处理文件、运行程序。这是 Codex 操作电脑的基础能力之一。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">API <span class="term-en">应用程序接口</span></div>
+      <div class="term-desc">软件之间"对话"的约定接口。一个软件通过 API 可以让另一个软件调用它的功能或数据。<strong>AI 通过 API 可以连接各种外部服务</strong>——比如调用天气 API 查天气、调用飞书 API 发消息。</div>
+      <div class="term-example">就像餐厅的传菜口——厨房（后端服务）通过传菜口（API）把菜递给服务员（前端/其他程序），双方不用直接接触，按约定的方式交接。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">MCP <span class="term-en">Model Context Protocol</span></div>
+      <div class="term-desc">Anthropic 提出的一种开放协议，让 AI 可以标准化地连接外部工具和数据源。<strong>简单理解：有了 MCP，AI 接各种工具就像手机装 APP 一样方便</strong>，不用每个工具单独开发对接。课程中提到 Codex 控制电脑的三个层次之一就是"CLI / MCP 外部工具"。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Computer Use <span class="term-en">计算机使用 / 浏览器控制</span></div>
+      <div class="term-desc">AI 直接模拟人的操作来控制电脑屏幕——移动鼠标、点击按钮、输入文字、截图看屏幕。<strong>这是"兜底方案"</strong>：当一个软件没有 CLI、没有 API，AI 没法直接操作时，就用 Computer Use 模拟人去点。课程中提到用它做"每日自动收集小红书选题"的自动化流程。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Markdown</div>
+      <div class="term-desc">一种纯文本格式的写作语法，用简单的符号（#、*、- 等）来表示标题、加粗、列表等格式。<strong>天然适合 AI 处理</strong>——因为它是纯文本，结构清晰，AI 读取和生成都很方便。课程中所有的 Skill、AGENTS.md、知识库文档都用 Markdown 格式。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">HTML <span class="term-en">网页</span></div>
+      <div class="term-desc">制作网页的标准语言。课程中提到<strong>"我们现在已经用 HTML 代替海报、代替 PPT 了"</strong>——因为用 AI 一句话就能生成一个美观的网页，比做 PPT 和海报更灵活、可交互、可直接分享链接。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Git <span class="term-en">版本控制</span></div>
+      <div class="term-desc">一种记录文件变更历史的工具。可以随时"存档"（commit），改坏了可以"回滚"到之前的版本。<strong>是复杂项目中必不可少的安全网</strong>。GitHub 就是基于 Git 的代码托管平台。</div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🎬</div>
+      <div class="category-name">其他课上出现的名词</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Whisper</div>
+      <div class="term-desc">OpenAI 开源的语音转文字模型。可以把音频/视频里的人声转写成文字。课程中提到用它做剪辑的语音转写，但效果不够好（错字多），后来换成了火山引擎的大模型转写。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">SOP <span class="term-en">标准作业流程</span></div>
+      <div class="term-desc">Standard Operating Procedure 的缩写，就是把一件事的标准步骤写下来，谁来做都按这个流程走。<strong>Skill 本质上就是把 SOP 变成 AI 能执行的能力包。</strong>创建 Skill 的方式之一就是"通过已有 SOP、资料、参考案例生成"。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">一人公司</div>
+      <div class="term-desc">只有一个人（或极小团队）的公司。借助 AI，一个人可以完成过去需要一个团队才能做的事——做产品、做内容、做销售、做客服。课程中提到"少数一人公司年千万的水平"，就是 AI 赋能下的新商业形态。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">自迭代飞轮</div>
+      <div class="term-desc">用 AI 做事 → 沉淀成 Skill → Skill 让效率更高 → 省出时间做更多事 → 沉淀更多 Skill。<strong>越用越快，越快越用，形成正向循环。</strong>课程中学员案例"来之前只用过豆包，回去之后天天干到凌晨 3 点"，就是进入了自迭代飞轮。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">熵增 <span class="term-en">上下文混乱</span></div>
+      <div class="term-desc">原本是物理学概念（系统从有序走向无序），课程中借用来描述<strong>对话过长导致 AI 输出质量下降的现象</strong>。一般超过最长上下文的 40%，AI 的"智商"就开始下降——容易遗忘前面的内容、逻辑混乱、前后不一致。所以要"珍惜上下文"。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">Record & Replay <span class="term-en">录制与重放</span></div>
+      <div class="term-desc">把一个复杂任务的执行过程录制下来，之后可以自动重放（定时自动跑）。课程中提到"端到端处理复杂任务，定时自动跑"就是这个概念——比如每天自动收集 AI 信息、同步到学员群。</div>
+    </div>
+
+    <div class="term">
+      <div class="term-name">私域数据</div>
+      <div class="term-desc">企业/个人自己拥有的、可以反复触达的用户数据（比如微信好友、社群成员、客户名单等）。课程中"用 AI 处理销售数据"的案例，就是把大量私域数据整理成销售统计表。</div>
+    </div>
+  </div>
+</section>
+
+<!-- 资源推荐 -->
+<section id="resources">
+  <div class="section-label">PART 05</div>
+  <h2 class="section-title">资源推荐</h2>
+  <p class="section-desc">课前建议准备的工具，以及课后可以继续学习的资源。</p>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">✅</div>
+      <div class="category-name">课前必备（建议提前安装/注册）</div>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource">
+        <div class="resource-name">Codex</div>
+        <span class="resource-type">主力工具 · 必需</span>
+        <div class="resource-desc">OpenAI 推出的 AI 智能体，三天课统一使用。需要 OpenAI 账号并开通订阅。Mac 和 Windows 均有桌面版。</div>
+        <a class="resource-link" href="https://openai.com/codex" target="_blank">openai.com/codex</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">飞书</div>
+        <span class="resource-type">协作平台 · 必需</span>
+        <div class="resource-desc">第二天重点使用。注册飞书账号，提前熟悉文档、多维表格、日历等基础功能。第二天会安装飞书 CLI。</div>
+        <a class="resource-link" href="https://www.feishu.cn" target="_blank">feishu.cn</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">GitHub 账号</div>
+        <span class="resource-type">代码托管 · 建议</span>
+        <div class="resource-desc">注册一个 GitHub 账号。课上会提到找开源方案、托管项目、部署网页。有账号方便跟着操作。</div>
+        <a class="resource-link" href="https://github.com" target="_blank">github.com</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Obsidian</div>
+        <span class="resource-type">知识库 · 建议</span>
+        <div class="resource-desc">第三天讲知识库时会提到。免费的本地化笔记软件，Markdown 格式，天然适合 AI 读取。提前安装可以跟着做知识库练习。</div>
+        <a class="resource-link" href="https://obsidian.md" target="_blank">obsidian.md</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">🔍</div>
+      <div class="category-name">可选 Agent 工具（了解即可）</div>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource">
+        <div class="resource-name">Claude Code</div>
+        <span class="resource-type">Agent 工具</span>
+        <div class="resource-desc">Anthropic 出品，和 Codex 同类。课程方法通用，换成它也能跑。适合更喜欢 Claude 模型的用户。</div>
+        <a class="resource-link" href="https://www.anthropic.com/claude-code" target="_blank">anthropic.com/claude-code</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Trae</div>
+        <span class="resource-type">AI IDE</span>
+        <div class="resource-desc">字节跳动出品的 AI 编程 IDE，内置 Agent 能力，国内访问友好，支持多种大模型。</div>
+        <a class="resource-link" href="https://trae.ai" target="_blank">trae.ai</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Kimi / 月之暗面</div>
+        <span class="resource-type">大模型 + Agent</span>
+        <div class="resource-desc">国产大模型代表，长上下文能力强。有 Kimi Code 编程 Agent 产品。国内用户访问方便。</div>
+        <a class="resource-link" href="https://kimi.moonshot.cn" target="_blank">kimi.moonshot.cn</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">WorkBuddy</div>
+        <span class="resource-type">国产 Agent</span>
+        <div class="resource-desc">国产模型集合的 Agent 工具，办公场景友好，国内访问无障碍。适合对数据安全和国内合规有要求的用户。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">📖</div>
+      <div class="category-name">入门学习资源</div>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource">
+        <div class="resource-name">OpenAI Codex 官方文档</div>
+        <span class="resource-type">官方教程</span>
+        <div class="resource-desc">Codex 的官方使用指南，包含快速上手、常用功能、最佳实践。课前花 30 分钟浏览一遍，课上操作更顺畅。</div>
+        <a class="resource-link" href="https://openai.com/codex" target="_blank">openai.com/codex</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">飞书 CLI 官方仓库</div>
+        <span class="resource-type">开源项目</span>
+        <div class="resource-desc">飞书官方开源的命令行工具 GitHub 仓库，有详细的安装和使用文档。第二天课前可以先看看 README。</div>
+        <a class="resource-link" href="https://github.com/larksuite/cli" target="_blank">github.com/larksuite/cli</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Claude Code Quest 教学网站</div>
+        <span class="resource-type">互动教程</span>
+        <div class="resource-desc">课程讲师做的 Claude Code 互动教学网站，像闯关一样学习。虽然是 Claude Code，但方法和 Codex 通用，适合零基础入门。</div>
+        <a class="resource-link" href="https://alice59357.github.io/claude-code-quest" target="_blank">alice59357.github.io/claude-code-quest</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Markdown 语法速查</div>
+        <span class="resource-type">基础技能</span>
+        <div class="resource-desc">课上所有配置文件都用 Markdown 格式。花 10 分钟了解基本语法（标题、列表、加粗、链接），课上看文件不懵。</div>
+        <a class="resource-link" href="https://www.markdownguide.org/basic-syntax" target="_blank">markdownguide.org</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="category">
+    <div class="category-header">
+      <div class="category-icon">💡</div>
+      <div class="category-name">延伸阅读与工具</div>
+    </div>
+
+    <div class="resource-grid">
+      <div class="resource">
+        <div class="resource-name">Get 笔记</div>
+        <span class="resource-type">信息入口</span>
+        <div class="resource-desc">课程中提到的信息收集工具，可作为知识库的信息入口。有 CLI 版本，方便 AI 自动抓取和整理。</div>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">微信读书 CLI</div>
+        <span class="resource-type">CLI 工具</span>
+        <div class="resource-desc">课程中提到的"万物皆可 CLI"案例之一。可以通过命令行操作微信读书，让 AI 自动整理读书笔记。</div>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">火山引擎</div>
+        <span class="resource-type">AI 服务</span>
+        <div class="resource-desc">字节跳动的云服务平台，提供大模型语音转写等服务。课程中剪辑流程用它的转写效果比 Whisper 更好。</div>
+        <a class="resource-link" href="https://www.volcengine.com" target="_blank">volcengine.com</a>
+      </div>
+
+      <div class="resource">
+        <div class="resource-name">Zibron</div>
+        <span class="resource-type">开源知识库</span>
+        <div class="resource-desc">课程中提到的开源知识库项目，基于知识图谱 + 混合检索的混合架构。进阶玩家可以研究，初学者不用急着上。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 课程路线图 -->
+<section id="roadmap">
+  <div class="section-label">PART 06</div>
+  <h2 class="section-title">三天课程路线</h2>
+  <p class="section-desc">提前知道每天学什么、带走什么，心里更有底。</p>
+
+  <div class="roadmap">
+    <div class="day-card day1">
+      <div class="day-num">DAY 01 · 入门阶段</div>
+      <div class="day-title">你给 AI 什么，决定它给你什么</div>
+      <div class="day-desc">认识真正的 Agent，感受执行能力；搞懂核心概念"上下文"；写下第一份常驻上下文 AGENTS.md；做出第一个产出（网页/工具）；初版 Skill。</div>
+      <div class="day-takeaway">
+        <strong>🎒 带走</strong>
+        AGENTS.md + 一个网页/工具 + 初版 Skill
+      </div>
+    </div>
+
+    <div class="day-card day2">
+      <div class="day-num">DAY 02 · 项目阶段</div>
+      <div class="day-title">让上下文沉淀下来</div>
+      <div class="day-desc">从对话升级到项目（持久上下文容器）；创建 Skill 的另外 3 种方式；Skill 的小迭代/大迭代与管理；飞书 CLI 实操；知识库搭建；自动化流程。</div>
+      <div class="day-takeaway">
+        <strong>🎒 带走</strong>
+        Skill 库 + 管理表 + 飞书 CLI + 知识库
+      </div>
+    </div>
+
+    <div class="day-card day3">
+      <div class="day-num">DAY 03 · 系统阶段</div>
+      <div class="day-title">打通项目之间的墙</div>
+      <div class="day-desc">不教新工具，教"如何用 AI 搞定一件复杂的事"；以剪辑全流程为例现场实战；用 AI 处理销售数据；现场生成你自己业务的复杂场景改造方案；30 天行动计划。</div>
+      <div class="day-takeaway">
+        <strong>🎒 带走</strong>
+        真实业务改造方案 + 后续 30 天行动计划
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box" style="margin-top: 48px;">
+    <h3>🌟 最后说一句</h3>
+    <p>这三天课不要求你有任何编程基础，也不要求你懂技术。你需要的只是：<strong>一个愿意折腾的心态 + 一台能上网的电脑</strong>。</p>
+    <p>AI 更新迭代非常快，还没跟上就不用学了——但纷繁复杂的体系下，核心方法是不变的。这三天教你的不是某个工具怎么用，而是<strong>一套让 AI 为你工作的思维方式</strong>。</p>
+    <p>课前把这份手册翻一遍，课上大胆许愿、大胆折腾，我们线下见。</p>
+  </div>
+</section>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="brand">自然流 · ziranliu</div>
+  <p>从 AI 用户到 AI 构建者 · 用 Codex 重构你的工作系统</p>
+  <p style="margin-top: 8px; font-size: 12px;">本手册为线下课配套预习资料 · 建议课前 1-2 天阅读</p>
+</footer>
+
+</body>
+</html>
